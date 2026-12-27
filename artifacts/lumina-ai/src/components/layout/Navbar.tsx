@@ -15,6 +15,7 @@ type NavbarProps = {
 const MAIN_LINKS = [
   { href: "/photo", label: "Photo" },
   { href: "/video", label: "Video" },
+  { href: "/song", label: "Music & Song" },
   { href: "/gallery", label: "Gallery" },
 ];
 

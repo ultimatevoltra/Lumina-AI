@@ -7,13 +7,13 @@ import { useAppState } from "@/hooks/use-local-state";
 import { useToast } from "@/hooks/use-toast";
 
 const VIDEO_MODELS = [
-  { id: "lumina-2.5", name: "Lumina 2.5", tag: "Best Quality", pro: false },
-  { id: "runway-gen2", name: "Runway Gen-2", tag: "Cinematic", pro: false },
-  { id: "pika-labs", name: "Pika Labs", tag: "Creative", pro: false },
-  { id: "stable-video", name: "Stable Video", tag: "Open Source", pro: false },
-  { id: "haiper", name: "Haiper", tag: "Realistic", pro: false },
-  { id: "ltx-studio", name: "LTX Studio", tag: "Storytelling", pro: false },
-  { id: "sora", name: "Sora", tag: "Pro Only", pro: true },
+  { id: "lumina-2.5", name: "Lumina 2.5 Cinema", tag: "Best Quality", pro: false },
+  { id: "runway-gen2", name: "Runway Gen-2", tag: "Film Grain", pro: false },
+  { id: "pika-labs", name: "Pika Labs", tag: "Fluid Action", pro: false },
+  { id: "sora-pro", name: "Sora Pro", tag: "Physics Sim", pro: true },
+  { id: "ltx-video", name: "LTX Studio", tag: "Narrative", pro: false },
+  { id: "wan-2.1", name: "Wan 2.1 Diffusion", tag: "Next-Gen Coherence", pro: true },
+  { id: "stable-video", name: "Stable Video", tag: "Sharp Focus", pro: false },
 ];
 
 const LOADING_STEPS = [

@@ -8,21 +8,23 @@ import { useToast } from "@/hooks/use-toast";
 
 // Pollinations.ai model name for each model ID
 const POLLINATIONS_MODEL: Record<string, string> = {
-  "pollinations": "flux",
-  "stable-xl": "turbo",
-  "dalle-3": "flux-realism",
+  "flux-schnell": "flux",
+  "sdxl-master": "turbo",
   "midjourney-v6": "flux-anime",
-  "flux-pro": "flux-pro",
-  "ideogram": "any-dark",
+  "dalle-3": "flux-realism",
+  "anime-niji": "flux-anime",
+  "cyber-cinematic": "any-dark",
+  "hyper-3d-octane": "flux-3d",
 };
 
 const PHOTO_MODELS = [
-  { id: "pollinations", name: "Pollinations", tag: "Fast", pro: false },
-  { id: "stable-xl", name: "Stable XL", tag: "High Quality", pro: false },
-  { id: "dalle-3", name: "DALL·E 3", tag: "Realistic", pro: false },
+  { id: "flux-schnell", name: "Flux Schnell", tag: "8K Fast", pro: false },
+  { id: "sdxl-master", name: "SDXL Master", tag: "1024x1024", pro: false },
   { id: "midjourney-v6", name: "Midjourney V6", tag: "Artistic", pro: true },
-  { id: "flux-pro", name: "Flux Pro", tag: "Pro", pro: true },
-  { id: "ideogram", name: "Ideogram", tag: "Dark Art", pro: true },
+  { id: "dalle-3", name: "DALL·E 3 Photoreal", tag: "Realistic", pro: false },
+  { id: "anime-niji", name: "Anime Niji V6", tag: "Japanese Art", pro: true },
+  { id: "cyber-cinematic", name: "Cyberpunk 2077", tag: "Octane 8K", pro: false },
+  { id: "hyper-3d-octane", name: "Hyper 3D Isometric", tag: "Clay & Glass", pro: true },
 ];
 
 const RANDOM_PROMPTS = [

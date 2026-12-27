@@ -47,7 +47,7 @@ export type User = {
 
 export type HistoryItem = {
   id: string;
-  type: "photo" | "video";
+  type: "photo" | "video" | "song";
   prompt: string;
   model: string;
   url: string;
@@ -57,10 +57,13 @@ export type HistoryItem = {
 // ── Guest limits (no account) ──────────────────────────────────────────────
 export const MAX_GUEST_PHOTOS = 50;
 export const MAX_GUEST_VIDEOS = 10;
+export const MAX_GUEST_SONGS = 20;
+export const SONG_POINT_COST = 1_500;
 
 type GuestUsage = {
   photoCount: number;
   videoCount: number;
+  songCount?: number;
   monthKey: string;
 };
 
@@ -110,6 +113,7 @@ export function useAppState() {
   const [guestUsage, setGuestUsage] = useLocalStorage<GuestUsage>("lumina_guest", {
     photoCount: 0,
     videoCount: 0,
+    songCount: 0,
     monthKey: currentMonthKey(),
   });
 
@@ -122,7 +126,7 @@ export function useAppState() {
   // Reset guest usage on new month
   const effectiveGuest: GuestUsage =
     guestUsage.monthKey !== month
-      ? { photoCount: 0, videoCount: 0, monthKey: month }
+      ? { photoCount: 0, videoCount: 0, songCount: 0, monthKey: month }
       : guestUsage;
 
   // Reset signed-in points on new month (or plan change)
@@ -145,35 +149,38 @@ export function useAppState() {
   };
 
   /** Can the user generate something of this type? */
-  const canGenerate = (type: "photo" | "video"): boolean => {
+  const canGenerate = (type: "photo" | "video" | "song"): boolean => {
     if (isUnlimited) return true;
     if (user) {
-      // Points-based for signed users
-      const cost = type === "photo" ? PHOTO_POINT_COST : VIDEO_POINT_COST;
+      const cost = type === "photo" ? PHOTO_POINT_COST : type === "video" ? VIDEO_POINT_COST : SONG_POINT_COST;
       return effectivePoints.balance >= cost;
     }
-    // Count-based for guests
     if (type === "photo") return effectiveGuest.photoCount < MAX_GUEST_PHOTOS;
-    return effectiveGuest.videoCount < MAX_GUEST_VIDEOS;
+    if (type === "video") return effectiveGuest.videoCount < MAX_GUEST_VIDEOS;
+    return (effectiveGuest.songCount ?? 0) < MAX_GUEST_SONGS;
   };
 
   /** Deduct cost. Returns false if insufficient. */
-  const spendPoints = (type: "photo" | "video"): boolean => {
+  const spendPoints = (type: "photo" | "video" | "song"): boolean => {
     if (isUnlimited) return true;
     if (user) {
-      const cost = type === "photo" ? PHOTO_POINT_COST : VIDEO_POINT_COST;
+      const cost = type === "photo" ? PHOTO_POINT_COST : type === "video" ? VIDEO_POINT_COST : SONG_POINT_COST;
       if (effectivePoints.balance < cost) return false;
       setPointsData({ balance: effectivePoints.balance - cost, monthKey: month });
       return true;
     }
-    // Guest
     if (type === "photo") {
       if (effectiveGuest.photoCount >= MAX_GUEST_PHOTOS) return false;
       setGuestUsage({ ...effectiveGuest, photoCount: effectiveGuest.photoCount + 1, monthKey: month });
       return true;
-    } else {
+    } else if (type === "video") {
       if (effectiveGuest.videoCount >= MAX_GUEST_VIDEOS) return false;
       setGuestUsage({ ...effectiveGuest, videoCount: effectiveGuest.videoCount + 1, monthKey: month });
+      return true;
+    } else {
+      const cur = effectiveGuest.songCount ?? 0;
+      if (cur >= MAX_GUEST_SONGS) return false;
+      setGuestUsage({ ...effectiveGuest, songCount: cur + 1, monthKey: month });
       return true;
     }
   };
@@ -194,6 +201,7 @@ export function useAppState() {
   // Guest remaining counts
   const guestPhotoRemaining = MAX_GUEST_PHOTOS - effectiveGuest.photoCount;
   const guestVideoRemaining = MAX_GUEST_VIDEOS - effectiveGuest.videoCount;
+  const guestSongRemaining = MAX_GUEST_SONGS - (effectiveGuest.songCount ?? 0);
 
   return {
     user,
@@ -212,6 +220,7 @@ export function useAppState() {
     pointsPercent,
     guestPhotoRemaining,
     guestVideoRemaining,
+    guestSongRemaining,
     planLimit,
   };
 }

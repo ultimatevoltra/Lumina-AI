@@ -11,7 +11,7 @@ export default function Gallery() {
   const { toast } = useToast();
   const [filter, setFilter] = useState<Filter>("all");
   const [lightbox, setLightbox] = useState<string | null>(null);
-  const [lightboxType, setLightboxType] = useState<"photo" | "video">("photo");
+  const [lightboxType, setLightboxType] = useState<"photo" | "video" | "song">("photo");
 
   const filtered = filter === "all" ? history : history.filter((h) => h.type === filter);
 
@@ -20,7 +20,7 @@ export default function Gallery() {
     toast({ title: "Removed from Gallery" });
   };
 
-  const handleDownload = async (url: string, type: "photo" | "video") => {
+  const handleDownload = async (url: string, type: "photo" | "video" | "song") => {
     const ext = type === "video" ? "mp4" : "jpg";
     const filename = `lumina-${type}-${Date.now()}.${ext}`;
     try {
@@ -48,7 +48,7 @@ export default function Gallery() {
     }
   };
 
-  const openLightbox = (url: string, type: "photo" | "video") => {
+  const openLightbox = (url: string, type: "photo" | "video" | "song") => {
     setLightbox(url);
     setLightboxType(type);
   };

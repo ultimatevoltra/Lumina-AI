@@ -20,32 +20,32 @@ const DEVICE_ID = "1b5336ed0297604a";
 // so each model selection produces visually distinct results
 const MODEL_STYLE: Record<string, { prefix: string; suffix: string }> = {
   "lumina-2.5": {
-    prefix: "cinematic, ultra high quality, professional film, ",
-    suffix: ", smooth motion, dramatic lighting, 4K",
+    prefix: "cinematic, ultra high quality, professional 4K film, ",
+    suffix: ", smooth natural motion, dramatic lighting, 4K resolution, photorealistic",
   },
   "runway-gen2": {
-    prefix: "runway gen-2 cinematic style, realistic motion, film grain, ",
-    suffix: ", photorealistic, wide angle, natural light",
+    prefix: "runway gen-2 cinematic style, realistic camera motion, 35mm film grain, ",
+    suffix: ", photorealistic, wide angle anamorphic lens, golden hour natural light",
   },
   "pika-labs": {
-    prefix: "pika labs dynamic style, vibrant colors, fluid animation, ",
-    suffix: ", expressive motion, vivid, high contrast",
+    prefix: "pika labs dynamic style, vibrant colors, expressive fluid animation, ",
+    suffix: ", fast motion, vivid, high contrast, trending on artstation",
+  },
+  "sora-pro": {
+    prefix: "sora openai style, hyper-realistic physical simulation, ultra HD, ",
+    suffix: ", lifelike organic motion, accurate physics, photorealistic 8K render",
+  },
+  "ltx-video": {
+    prefix: "ltx studio storytelling style, narrative cinematic master shot, ",
+    suffix: ", story-driven, emotional atmosphere, volumetric haze, cinematic lighting",
+  },
+  "wan-2.1": {
+    prefix: "wan 2.1 diffusion video, continuous spatio-temporal coherence, high fidelity, ",
+    suffix: ", hyper-detailed, seamless fluid motion, raytraced shadows, 4K",
   },
   "stable-video": {
-    prefix: "stable video diffusion, detailed photorealistic, ",
-    suffix: ", naturalistic movement, high detail, sharp focus",
-  },
-  "haiper": {
-    prefix: "haiper ai creative style, artistic motion, ",
-    suffix: ", flowing animation, stylized, beautiful composition",
-  },
-  "ltx-studio": {
-    prefix: "ltx studio storytelling style, narrative cinematic, ",
-    suffix: ", story-driven, emotional, atmospheric lighting",
-  },
-  "sora": {
-    prefix: "sora openai style, hyper-realistic physics, ultra HD, ",
-    suffix: ", lifelike motion, world simulation, photorealistic 8K",
+    prefix: "stable video diffusion, detailed photorealistic render, ",
+    suffix: ", naturalistic movement, high texture detail, sharp focal plane",
   },
 };
 

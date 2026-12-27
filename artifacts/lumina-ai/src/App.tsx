@@ -12,6 +12,7 @@ import { AuthModals } from "@/components/auth/AuthModals";
 
 import PhotoGeneration from "@/pages/PhotoGeneration";
 import VideoGeneration from "@/pages/VideoGeneration";
+import SongGeneration from "@/pages/SongGeneration";
 import Gallery from "@/pages/Gallery";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
@@ -29,6 +30,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/photo" component={PhotoGeneration} />
       <Route path="/video" component={VideoGeneration} />
+      <Route path="/song" component={SongGeneration} />
       <Route path="/gallery" component={Gallery} />
       <Route path="/about" component={About} />
       <Route path="/history" component={History} />
